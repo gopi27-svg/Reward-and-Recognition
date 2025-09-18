@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R&R Nomination Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(to right, #6a82fb, #fc5c7d); color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+    form { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); max-width: 700px; width: 100%; box-sizing: border-box; transition: transform 0.3s ease; }
+    form:hover { transform: translateY(-5px); }
+    h2 { color: #444; text-align: center; margin-bottom: 30px; font-size: 2em; font-weight: 500; }
+    label { display: block; margin-top: 20px; font-weight: 600; color: #555; margin-bottom: 10px; }
+    input, select, textarea { width: calc(100% - 24px); padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; margin-top: 5px; font-size: 1em; transition: border-color 0.3s ease; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #fc5c7d; box-shadow: 0 0 5px rgba(252,92,125,0.5); }
+    textarea { resize: vertical; min-height: 100px; }
+    button { width: 100%; padding: 15px; border: none; background: linear-gradient(to right,#6a82fb,#fc5c7d); color: white; font-size: 1.1em; font-weight: 500; border-radius: 8px; cursor: pointer; margin-top: 30px; transition: background-color 0.3s ease, transform 0.2s ease; box-shadow: 0 3px 7px rgba(0,0,0,0.2); }
+    button:hover { background: linear-gradient(to right,#5a72eb,#eb4c6d); transform: translateY(-3px); box-shadow: 0 5px 10px rgba(0,0,0,0.25); }
+    #statusMessage { text-align: center; margin-top: 20px; font-weight: 600; color: #444; display: none; }
+    #thankYouMessage { display: none; text-align: center; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); max-width: 600px; width: 100%; box-sizing: border-box; font-size: 1.5em; color: #444; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:0; margin:0;">
+    <div style="display:flex; justify-content:center; margin-bottom:20px;">
+      <img src="https://i.postimg.cc/44S4b7jP/USDC-Theme.jpg" alt="USDC Logo" style="max-width:700px; width:100%; height:auto; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.15);" />
+    </div>
+
+    <form onsubmit="handleSubmit(this); return false;">
+      <h2>Reward and Recognition Nomination Form_Q2</h2>
+
+      <label for="empCode">1. Employee Code of Respondent</label>
+      <input type="text" id="empCode" name="empCode" required>
+
+      <label for="fullName">2. Full Name of the Respondent</label>
+      <input type="text" id="fullName" name="fullName" required>
+
+      <label for="email">3. Email ID of the Respondent</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="contact">4. Contact Number of the Respondent</label>
+      <input type="tel" id="contact" name="contact" pattern="[0-9]{10}" required>
+
+      <label for="businessEntity">5. Business Entity</label>
+      <select id="businessEntity" name="businessEntity" required>
+        <option value="">-- Select --</option>
+        <option value="Learn Online">Learn Online</option>
+        <option value="Learn Overseas">Learn Overseas</option>
+        <option value="Deep Integration">Deep Integration</option>
+        <option value="USDC">USDC</option>
+        <option value="Guyana">Guyana</option>
+      </select>
+
+      <label for="nomineeName">6. Name of Nominated Employee</label>
+      <input type="text" id="nomineeName" name="nomineeName" required>
+
+      <label for="nomineeCode">7. Employee Code of Nominated Employee</label>
+      <input type="text" id="nomineeCode" name="nomineeCode" required>
+
+      <label for="nomineeDesignation">8. Designation of Nominated Employee</label>
+      <input type="text" id="nomineeDesignation" name="nomineeDesignation" required>
+
+      <label for="nominationCategory">9. Nomination Category</label>
+      <select id="nominationCategory" name="nominationCategory" required>
+        <option value="">-- Select --</option>
+        <option value="Performance Excellence Award">Performance Excellence Award</option>
+        <option value="Core Value Champion Award">Core Value Champion Award</option>
+      </select>
+
+      <label for="justification">10. Justification for Nomination</label>
+      <textarea id="justification" name="justification" required></textarea>
+
+      <button type="submit">Submit</button>
+      <div id="statusMessage">Submitting...</div>
+    </form>
+
+    <div id="thankYouMessage">
+      <h2>Thank you for your submission!</h2>
+      <p>Have a nice day.</p>
+    </div>
+  </div>
+
+  <script>
+    async function handleSubmit(form) {
+      const statusMessage = document.getElementById('statusMessage');
+      const thankYouMessage = document.getElementById('thankYouMessage');
+
+      statusMessage.style.display = 'block';
+      form.querySelector('button').disabled = true;
+      [...form.elements].forEach(el => el.disabled = true);
+
+      const formData = {
+        empCode: form.empCode.value,
+        fullName: form.fullName.value,
+        email: form.email.value,
+        contact: form.contact.value,
+        businessEntity: form.businessEntity.value,
+        nomineeName: form.nomineeName.value,
+        nomineeCode: form.nomineeCode.value,
+        nomineeDesignation: form.nomineeDesignation.value,
+        nominationCategory: form.nominationCategory.value,
+        justification: form.justification.value
+      };
+
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbzQvqRN7pB6_o7upqvg8V7jnBV5uDvOO4nrZXm0wz_XEh6tfIUhA0ppcJR3gj7WdkX8/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData)
+        });
+
+        form.style.display = 'none';
+        statusMessage.style.display = 'none';
+        thankYouMessage.style.display = 'block';
+      } catch (err) {
+        alert("Submission failed: " + err.message);
+        statusMessage.style.display = 'none';
+        form.querySelector('button').disabled = false;
+        [...form.elements].forEach(el => el.disabled = false);
+      }
+    }
+  </script>
+</body>
+</html>
